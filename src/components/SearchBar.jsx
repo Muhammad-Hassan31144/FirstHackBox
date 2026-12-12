@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 
 function SearchBar({ searchQuery, onSearchChange }) {
   const inputRef = useRef(null);
@@ -41,7 +41,8 @@ function SearchBar({ searchQuery, onSearchChange }) {
       
       <input
         ref={inputRef}
-        type="text"
+        type="search"
+        aria-label="Search references"
         placeholder="Search commands, tags, or descriptions... (Ctrl+K)"
         value={searchQuery}
         onChange={(e) => onSearchChange(e.target.value)}
@@ -53,6 +54,7 @@ function SearchBar({ searchQuery, onSearchChange }) {
       
       {searchQuery && (
         <button
+          aria-label="Clear search"
           onClick={() => onSearchChange('')}
           className="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-400 hover:text-gray-200"
         >

@@ -33,7 +33,7 @@ function CommandCard({ command, searchQuery }) {
       <div className="p-4 border-b border-gray-700">
         <div className="flex items-start justify-between gap-3">
           <div className="flex-1">
-            <div className="flex items-center gap-2 mb-1">
+            <div className="flex flex-wrap items-center gap-2 mb-1">
               <h3 className="font-semibold text-gray-100">
                 {highlightText(command.title, searchQuery)}
               </h3>
@@ -60,11 +60,11 @@ function CommandCard({ command, searchQuery }) {
         <button
           onClick={() => copyToClipboard(command.command)}
           className={`
-            absolute top-2 right-2 px-3 py-1.5 rounded-md text-xs font-medium
+            static m-2 px-3 py-1.5 rounded-md text-xs font-medium
             transition-all duration-200 flex items-center gap-1.5
             ${copied 
               ? 'bg-green-600 text-white' 
-              : 'bg-gray-700 text-gray-300 opacity-0 group-hover:opacity-100 hover:bg-gray-600'
+              : 'bg-gray-700 text-gray-300 hover:bg-gray-600'
             }
           `}
         >
@@ -90,6 +90,7 @@ function CommandCard({ command, searchQuery }) {
       {command.example && (
         <div className="border-t border-gray-700">
           <button
+            aria-expanded={showExample}
             onClick={() => setShowExample(!showExample)}
             className="w-full px-4 py-2 flex items-center justify-between text-sm text-gray-400 hover:text-gray-200 hover:bg-gray-750 transition-colors"
           >
@@ -113,8 +114,8 @@ function CommandCard({ command, searchQuery }) {
               </div>
               <button
                 onClick={() => copyToClipboard(command.example)}
-                className="absolute top-2 right-2 px-2 py-1 rounded text-xs bg-gray-700 text-gray-300 
-                         opacity-0 group-hover:opacity-100 hover:bg-gray-600 transition-all duration-200"
+                className="static m-2 px-2 py-1 rounded text-xs bg-gray-700 text-gray-300 
+                         hover:bg-gray-600 transition-all duration-200"
               >
                 Copy
               </button>
