@@ -1,3 +1,4 @@
+import { consolidated } from "./consolidated.js";
 import { nativeCandidates } from "./native.js";
 import { sourceAdditions } from "./source-additions.js";
 import { documented } from "./documented.js";
@@ -27,6 +28,11 @@ export const allCommands = [...legacy.map(e => {
   if (/\bwmic\b|Get-WmiObject/i.test(e.command)) return {...e, notes:[e.notes,'Legacy syntax: WMIC is deprecated and may be absent; Get-WmiObject is Windows PowerShell only.'].filter(Boolean).join(' ')};
   return e;
 }), ...nativeCandidates.filter(n => !legacy.some(e => e.os === n.os && e.command === n.command))];
+
+// Append only new references, preserving stable existing IDs.
+for (const entry of consolidated) {
+  if (!allCommands.some(e => e.id === entry.id || (e.os === entry.os && e.command === entry.command))) allCommands.push(entry);
+}
 
 // Helper function to get commands by OS
 export const getCommandsByOS = (os) => {
