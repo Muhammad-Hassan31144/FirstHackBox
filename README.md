@@ -190,3 +190,6 @@ SOFTWARE.
 <p align="center">
   Made with ❤️ for the security community
 </p>
+
+### Build 03 workspace
+Global search matches titles, descriptions, platforms, categories, tags and tools. Save references with the Save button; recent history records explicit Mark viewed, example expansion or successful copying. Both collections are stored locally in the browser. Ctrl/Cmd+K focuses search; Escape clears it when focused.

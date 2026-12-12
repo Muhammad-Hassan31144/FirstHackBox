@@ -6,7 +6,7 @@ function SearchBar({ searchQuery, onSearchChange }) {
   // Keyboard shortcut (Ctrl+K or Cmd+K) to focus search
   useEffect(() => {
     const handleKeyDown = (e) => {
-      if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
         inputRef.current?.focus();
       }
@@ -43,7 +43,7 @@ function SearchBar({ searchQuery, onSearchChange }) {
         ref={inputRef}
         type="search"
         aria-label="Search references"
-        placeholder="Search commands, tags, or descriptions... (Ctrl+K)"
+        placeholder="Search all platforms, titles, tags... (Ctrl+K)"
         value={searchQuery}
         onChange={(e) => onSearchChange(e.target.value)}
         className="w-full pl-10 pr-10 py-2.5 bg-gray-700 border border-gray-600 rounded-lg 
@@ -68,7 +68,7 @@ function SearchBar({ searchQuery, onSearchChange }) {
       {!searchQuery && (
         <div className="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
           <kbd className="hidden sm:inline-flex items-center px-2 py-1 text-xs text-gray-400 bg-gray-600 rounded border border-gray-500">
-            ⌘K
+            Ctrl/⌘ K
           </kbd>
         </div>
       )}

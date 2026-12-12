@@ -11,3 +11,10 @@
 - Added local IPv4 subnet calculator, Unix timestamp converter and searchable foundational glossary.
 - Added learning toolbox navigation and clipboard success/failure feedback.
 - Added calculator boundary tests. Existing reference data unchanged.
+
+## 1.3.0 - Build 03
+- Global metadata search across both platforms and all categories.
+- Local bookmarks and recent references (last 30, explicit view, example open or successful copy).
+- Toolbox and workspace navigation use original library styling.
+- Added three library utility tests; existing content unchanged.
+- Production build and browser checks require local dependencies.

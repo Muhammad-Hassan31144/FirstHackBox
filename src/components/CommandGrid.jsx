@@ -1,6 +1,6 @@
 import CommandCard from './CommandCard';
 
-function CommandGrid({ commands, searchQuery }) {
+function CommandGrid({ commands, searchQuery, ...cardProps }) {
   if (commands.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center py-16 text-center">
@@ -16,9 +16,10 @@ function CommandGrid({ commands, searchQuery }) {
   return (
     <div className="grid grid-cols-1 xl:grid-cols-2 gap-4">
       {commands.map((command) => (
-        <CommandCard 
-          key={command.id} 
-          command={command} 
+        <CommandCard
+          key={command.id}
+          command={command}
+          {...cardProps}
           searchQuery={searchQuery}
         />
       ))}

@@ -1,5 +1,7 @@
+import CommandGrid from './components/CommandGrid';
+import { searchLibrary, readIds, toggleId, recentIds } from './utils/library';
 import Toolbox from './components/Toolbox';
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import { Header, OSTabs, Sidebar, MainContent } from './components';
 import { 
   allCommands, 
@@ -16,89 +18,21 @@ function App() {
   const [searchQuery, setSearchQuery] = useState('');
   const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
 
-  // Filter commands based on current state
-  const filteredCommands = useMemo(() => {
-    let commands = allCommands.filter(cmd => cmd.os === selectedOS);
-    
-    // Filter by category
-    commands = commands.filter(cmd => cmd.category === selectedCategory);
-    
-    // Filter by subcategory if selected
-    if (selectedSubcategory) {
-      commands = commands.filter(cmd => cmd.subcategory === selectedSubcategory);
-    }
-    
-    // Filter by search query
-    if (searchQuery.trim()) {
-      const query = searchQuery.toLowerCase();
-      commands = commands.filter(cmd => 
-        cmd.title.toLowerCase().includes(query) ||
-        cmd.description.toLowerCase().includes(query) ||
-        cmd.command.toLowerCase().includes(query) ||
-        cmd.tags.some(tag => tag.toLowerCase().includes(query)) ||
-        cmd.tools.some(tool => tool.toLowerCase().includes(query))
-      );
-    }
-    
-    return commands;
-  }, [selectedOS, selectedCategory, selectedSubcategory, searchQuery]);
-
-  // Get category counts for sidebar
-  const categoryCounts = useMemo(() => {
-    const counts = {};
-    const osCommands = allCommands.filter(cmd => cmd.os === selectedOS);
-    
-    Object.keys(CATEGORIES).forEach(category => {
-      let categoryCommands = osCommands.filter(cmd => cmd.category === category);
-      
-      // If searching, only count matching commands
-      if (searchQuery.trim()) {
-        const query = searchQuery.toLowerCase();
-        categoryCommands = categoryCommands.filter(cmd => 
-          cmd.title.toLowerCase().includes(query) ||
-          cmd.description.toLowerCase().includes(query) ||
-          cmd.command.toLowerCase().includes(query) ||
-          cmd.tags.some(tag => tag.toLowerCase().includes(query)) ||
-          cmd.tools.some(tool => tool.toLowerCase().includes(query))
-        );
-      }
-      
-      counts[category] = categoryCommands.length;
-    });
-    
-    return counts;
-  }, [selectedOS, searchQuery]);
-
-  // Get available subcategories for current category
-  const availableSubcategories = useMemo(() => {
-    return getSubcategoriesForCategory(selectedOS, selectedCategory);
-  }, [selectedOS, selectedCategory]);
-
-  // Get subcategory counts
-  const subcategoryCounts = useMemo(() => {
-    const counts = {};
-    let commands = allCommands.filter(
-      cmd => cmd.os === selectedOS && cmd.category === selectedCategory
-    );
-    
-    // If searching, only count matching commands
-    if (searchQuery.trim()) {
-      const query = searchQuery.toLowerCase();
-      commands = commands.filter(cmd => 
-        cmd.title.toLowerCase().includes(query) ||
-        cmd.description.toLowerCase().includes(query) ||
-        cmd.command.toLowerCase().includes(query) ||
-        cmd.tags.some(tag => tag.toLowerCase().includes(query)) ||
-        cmd.tools.some(tool => tool.toLowerCase().includes(query))
-      );
-    }
-    
-    availableSubcategories.forEach(sub => {
-      counts[sub] = commands.filter(cmd => cmd.subcategory === sub).length;
-    });
-    
-    return counts;
-  }, [selectedOS, selectedCategory, searchQuery, availableSubcategories]);
+  const [saved, setSaved] = useState(() => readIds({getItem: key => window.localStorage.getItem(key)}, 'fhb.saved'));
+  const [recent, setRecent] = useState(() => readIds({getItem: key => window.localStorage.getItem(key)}, 'fhb.recent'));
+  const [storageError, setStorageError] = useState(false);
+  useEffect(() => {
+    try { localStorage.setItem('fhb.saved', JSON.stringify(saved)); localStorage.setItem('fhb.recent', JSON.stringify(recent)); }
+    catch { setStorageError(true); }
+  }, [saved, recent]);
+  const cardProps = { saved, onSave: id => setSaved(ids => toggleId(ids, id)), onView: id => setRecent(ids => recentIds(ids, id)) };
+  const filteredCommands = useMemo(() => allCommands.filter(cmd => cmd.os === selectedOS && cmd.category === selectedCategory && (!selectedSubcategory || cmd.subcategory === selectedSubcategory)), [selectedOS, selectedCategory, selectedSubcategory]);
+  const categoryCounts = useMemo(() => Object.fromEntries(Object.keys(CATEGORIES).map(category => [category, allCommands.filter(cmd => cmd.os === selectedOS && cmd.category === category).length])), [selectedOS]);
+  const availableSubcategories = useMemo(() => getSubcategoriesForCategory(selectedOS, selectedCategory), [selectedOS, selectedCategory]);
+  const subcategoryCounts = useMemo(() => Object.fromEntries(availableSubcategories.map(sub => [sub, allCommands.filter(cmd => cmd.os === selectedOS && cmd.category === selectedCategory && cmd.subcategory === sub).length])), [selectedOS, selectedCategory, availableSubcategories]);
+  const searching = Boolean(searchQuery.trim());
+  const results = useMemo(() => searchLibrary(allCommands, searchQuery), [searchQuery]);
+  const collection = (page === 'saved' ? saved : recent).map(id => allCommands.find(cmd => cmd.id === id)).filter(Boolean);
 
   // Handlers
   const handleOSChange = (os) => {
@@ -124,10 +58,16 @@ function App() {
         onSearchChange={handleSearchChange}
       />
 
-      <nav aria-label="Workspace" className="flex gap-3 px-4 py-3 bg-gray-900 border-b border-gray-700">
-        {['library','toolbox'].map(item => <button key={item} aria-pressed={page===item} onClick={()=>setPage(item)} className={`px-4 py-2 rounded-lg ${page===item?'bg-blue-700':'bg-gray-800'}`}>{item==='library'?'Reference library':'Learning toolbox'}</button>)}
+      <nav aria-label="Workspace" className="flex flex-wrap gap-1 px-4 bg-gray-800 border-b border-gray-700">
+        {Object.entries({library:'Reference library', toolbox:'Learning toolbox', saved:'Bookmarks', recent:'Recent'}).map(([item,label]) => <button key={item} aria-pressed={page===item && !searching} onClick={()=>{setPage(item);setSearchQuery('');}} className={`px-4 py-3 text-sm font-medium rounded-t-lg border-b-2 ${page===item && !searching?'bg-gray-900 text-gray-100 border-blue-500':'text-gray-400 hover:text-gray-200 border-transparent'}`}>{label}</button>)}
       </nav>
-      {page==='toolbox' ? <Toolbox/> : <>
+      {storageError && <p role="status" className="px-4 py-2 text-gray-300">Local storage unavailable; changes last for this session only.</p>}
+      {searching || page==='saved' || page==='recent' ? <main className="flex-1 p-4 lg:p-6">
+        <h2 className="text-2xl font-bold mb-2">{searching?'Global search':page==='saved'?'Bookmarks':'Recently viewed'}</h2>
+        <p className="text-gray-400 mb-4" role="status">{searching?`${results.length} results across Windows and Linux`:page==='saved'?'Saved references on this browser.':'References you opened or copied.'}</p>
+        {!searching && collection.length===0 ? <p className="text-gray-400">No references yet.</p> : <CommandGrid commands={searching?results:collection} searchQuery={searching?searchQuery:''} {...cardProps}/>}
+        {!searching && page==='recent' && recent.length>0 && <button className="mt-4 px-3 py-2 bg-gray-700 rounded" onClick={()=>setRecent([])}>Clear history</button>}
+      </main> : page==='toolbox' ? <Toolbox/> : <>
       {/* OS Tabs */}
       <OSTabs 
         selectedOS={selectedOS}
@@ -154,6 +94,7 @@ function App() {
           subcategories={availableSubcategories}
           subcategoryCounts={subcategoryCounts}
           commands={filteredCommands}
+          {...cardProps}
           searchQuery={searchQuery}
           onOpenMobileSidebar={() => setIsMobileSidebarOpen(true)}
         />
