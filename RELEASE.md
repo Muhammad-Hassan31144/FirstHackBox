@@ -1,2 +1,2 @@
-# Build 03 - 1.3.0
-Extract the flat ZIP into the existing repository. Run npm ci, npm test, npm run build. Review changes, commit with `feat: unify workspace styling and add reference discovery`, then run ~/.local/bin/fhb-schedule. Ensure the previous release has pushed before scheduling. Deployment workflow unchanged. Search indexes metadata, not raw command text. Browser testing not performed.
+# Build 04 - 1.4.0
+Extract the flat ZIP into the repository after committing Build 03. Run npm ci, npm test and npm run build. Commit with `feat: add interactive protocol learning lab`. Schedule the exact commit hash, not the entire main branch. Production build and browser checks require local dependencies.

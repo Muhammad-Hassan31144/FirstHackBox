@@ -18,3 +18,8 @@
 - Toolbox and workspace navigation use original library styling.
 - Added three library utility tests; existing content unchanged.
 - Production build and browser checks require local dependencies.
+
+## 1.4.0 - Build 04
+- Added four interactive protocol lessons with step navigation and optional technical details.
+- Preserved existing styling and reference data.
+- Fixed trailing whitespace in two components.
