@@ -1,3 +1,4 @@
+import { copyToClipboard as copyText } from '../utils/clipboard';
 import { useState } from 'react';
 import { SUBCATEGORY_LABELS } from '../data';
 
@@ -5,14 +6,12 @@ function CommandCard({ command, searchQuery }) {
   const [showExample, setShowExample] = useState(false);
   const [copied, setCopied] = useState(false);
 
+  const [copyStatus, setCopyStatus] = useState('');
   const copyToClipboard = async (text) => {
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch (err) {
-      console.error('Failed to copy:', err);
-    }
+    const ok = await copyText(text);
+    setCopied(ok);
+    setCopyStatus(ok ? 'Copied to clipboard.' : 'Copy failed. Select the text and copy manually.');
+    if (ok) setTimeout(() => setCopied(false), 2000);
   };
 
   // Highlight matching text
@@ -86,6 +85,7 @@ function CommandCard({ command, searchQuery }) {
         </button>
       </div>
 
+      <p role="status" className="px-4 text-xs text-gray-300">{copyStatus}</p>
       {/* Example Section (collapsible) */}
       {command.example && (
         <div className="border-t border-gray-700">

@@ -1,3 +1,4 @@
+import Toolbox from './components/Toolbox';
 import { useState, useMemo } from 'react';
 import { Header, OSTabs, Sidebar, MainContent } from './components';
 import { 
@@ -7,6 +8,7 @@ import {
 } from './data';
 
 function App() {
+  const [page, setPage] = useState('library');
   // State
   const [selectedOS, setSelectedOS] = useState('windows');
   const [selectedCategory, setSelectedCategory] = useState('awareness');
@@ -111,6 +113,7 @@ function App() {
 
   const handleSearchChange = (query) => {
     setSearchQuery(query);
+    if (query.trim()) setPage('library');
   };
 
   return (
@@ -121,6 +124,10 @@ function App() {
         onSearchChange={handleSearchChange}
       />
 
+      <nav aria-label="Workspace" className="flex gap-3 px-4 py-3 bg-gray-900 border-b border-gray-700">
+        {['library','toolbox'].map(item => <button key={item} aria-pressed={page===item} onClick={()=>setPage(item)} className={`px-4 py-2 rounded-lg ${page===item?'bg-blue-700':'bg-gray-800'}`}>{item==='library'?'Reference library':'Learning toolbox'}</button>)}
+      </nav>
+      {page==='toolbox' ? <Toolbox/> : <>
       {/* OS Tabs */}
       <OSTabs 
         selectedOS={selectedOS}
@@ -151,6 +158,7 @@ function App() {
           onOpenMobileSidebar={() => setIsMobileSidebarOpen(true)}
         />
       </div>
+      </> }
     </div>
   );
 }
