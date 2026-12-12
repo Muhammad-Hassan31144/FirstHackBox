@@ -1,3 +1,8 @@
+# 1.5.0 - AD academy
+
+- Add 12 AD lessons, topic filters, local search, knowledge checks and persistent progress.
+- Preserve existing workspace theme and features.
+
 # Changelog
 
 ## 1.1.0 - Build 01

@@ -196,3 +196,7 @@ Global search matches titles, descriptions, platforms, categories, tags and tool
 
 ### Protocol lab
 Explore Kerberos, NTLM, DNS and TCP exchanges with step-by-step navigation and optional technical detail.
+
+### Active Directory academy
+
+Twelve conceptual lessons with technical detail, scenario questions, topic filtering and browser-local completion tracking.

@@ -1,13 +1,14 @@
+import ActiveDirectory from './components/ActiveDirectory';
 import ProtocolLab from './components/ProtocolLab';
 import CommandGrid from './components/CommandGrid';
 import { searchLibrary, readIds, toggleId, recentIds } from './utils/library';
 import Toolbox from './components/Toolbox';
 import { useState, useMemo, useEffect } from 'react';
 import { Header, OSTabs, Sidebar, MainContent } from './components';
-import { 
-  allCommands, 
-  CATEGORIES, 
-  getSubcategoriesForCategory 
+import {
+  allCommands,
+  CATEGORIES,
+  getSubcategoriesForCategory
 } from './data';
 
 function App() {
@@ -54,13 +55,13 @@ function App() {
   return (
     <div className="min-h-screen bg-gray-900 text-gray-100 flex flex-col">
       {/* Header */}
-      <Header 
+      <Header
         searchQuery={searchQuery}
         onSearchChange={handleSearchChange}
       />
 
       <nav aria-label="Workspace" className="flex flex-wrap gap-1 px-4 bg-gray-800 border-b border-gray-700">
-        {Object.entries({library:'Reference library', toolbox:'Learning toolbox', protocols:'Protocol lab', saved:'Bookmarks', recent:'Recent'}).map(([item,label]) => <button key={item} aria-pressed={page===item && !searching} onClick={()=>{setPage(item);setSearchQuery('');}} className={`px-4 py-3 text-sm font-medium rounded-t-lg border-b-2 ${page===item && !searching?'bg-gray-900 text-gray-100 border-blue-500':'text-gray-400 hover:text-gray-200 border-transparent'}`}>{label}</button>)}
+        {Object.entries({library:'Reference library', toolbox:'Learning toolbox', protocols:'Protocol lab', ad:'AD academy', saved:'Bookmarks', recent:'Recent'}).map(([item,label]) => <button key={item} aria-pressed={page===item && !searching} onClick={()=>{setPage(item);setSearchQuery('');}} className={`px-4 py-3 text-sm font-medium rounded-t-lg border-b-2 ${page===item && !searching?'bg-gray-900 text-gray-100 border-blue-500':'text-gray-400 hover:text-gray-200 border-transparent'}`}>{label}</button>)}
       </nav>
       {storageError && <p role="status" className="px-4 py-2 text-gray-300">Local storage unavailable; changes last for this session only.</p>}
       {searching || page==='saved' || page==='recent' ? <main className="flex-1 p-4 lg:p-6">
@@ -68,9 +69,9 @@ function App() {
         <p className="text-gray-400 mb-4" role="status">{searching?`${results.length} results across Windows and Linux`:page==='saved'?'Saved references on this browser.':'References you opened or copied.'}</p>
         {!searching && collection.length===0 ? <p className="text-gray-400">No references yet.</p> : <CommandGrid commands={searching?results:collection} searchQuery={searching?searchQuery:''} {...cardProps}/>}
         {!searching && page==='recent' && recent.length>0 && <button className="mt-4 px-3 py-2 bg-gray-700 rounded" onClick={()=>setRecent([])}>Clear history</button>}
-      </main> : page==='toolbox' ? <Toolbox/> : page==='protocols' ? <ProtocolLab/> : <>
+      </main> : page==='toolbox' ? <Toolbox/> : page==='protocols' ? <ProtocolLab/> : page==='ad' ? <ActiveDirectory/> : <>
       {/* OS Tabs */}
-      <OSTabs 
+      <OSTabs
         selectedOS={selectedOS}
         onSelectOS={handleOSChange}
       />
