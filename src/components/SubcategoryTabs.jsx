@@ -1,10 +1,10 @@
 import { SUBCATEGORY_LABELS } from '../data';
 
-function SubcategoryTabs({ 
-  subcategories, 
-  selectedSubcategory, 
+function SubcategoryTabs({
+  subcategories,
+  selectedSubcategory,
   onSelectSubcategory,
-  subcategoryCounts 
+  subcategoryCounts
 }) {
   if (subcategories.length <= 1) {
     return null;
@@ -27,7 +27,7 @@ function SubcategoryTabs({
           ({Object.values(subcategoryCounts).reduce((a, b) => a + b, 0)})
         </span>
       </button>
-      
+
       {subcategories.map((sub) => (
         <button
           key={sub}

@@ -1,0 +1,4 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {allCommands,CATEGORIES} from '../src/data/index.js';import {search,markdown,toggle} from '../src/utils/reference.js';
+test('all references have unique ids and valid categories',()=>{assert.equal(new Set(allCommands.map(e=>e.id)).size,allCommands.length);for(const e of allCommands){assert.ok(e.title&&e.command&&e.description&&CATEGORIES[e.category]);assert.ok(Array.isArray(e.tools)&&Array.isArray(e.tags));}});
+test('search syntax and filters',()=>{assert.ok(search(allCommands,'os:aws sts').some(e=>e.command==='aws sts get-caller-identity'));assert.ok(search(allCommands,'tool:curl').length);});
+test('export and bookmark',()=>{assert.match(markdown([allCommands[0]]),/FirstHackBox/);assert.deepEqual(toggle(toggle([],'a'),'a'),[])});

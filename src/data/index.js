@@ -1,7 +1,11 @@
-import { windowsCommands } from './windows-commands';
-import { linuxCommands } from './linux-commands';
-import { windowsLoggingCommands, linuxLoggingCommands } from './logging-evasion-commands';
-import { CATEGORIES, SUBCATEGORIES, SUBCATEGORY_LABELS } from './categories';
+import { nativeCandidates } from "./native.js";
+import { sourceAdditions } from "./source-additions.js";
+import { documented } from "./documented.js";
+import { expanded } from "./expanded.js";
+import { windowsCommands } from './windows-commands.js';
+import { linuxCommands } from './linux-commands.js';
+import { windowsLoggingCommands, linuxLoggingCommands } from './logging-evasion-commands.js';
+import { CATEGORIES, SUBCATEGORIES, SUBCATEGORY_LABELS } from './categories.js';
 
 // Merge all Windows commands (including logging evasion)
 export const allWindowsCommands = [...windowsCommands, ...windowsLoggingCommands];
@@ -14,7 +18,15 @@ export { CATEGORIES, SUBCATEGORIES, SUBCATEGORY_LABELS };
 // Export original arrays for reference
 export { windowsCommands, linuxCommands, windowsLoggingCommands, linuxLoggingCommands };
 
-export const allCommands = [...allWindowsCommands, ...allLinuxCommands];
+const legacy = [...allWindowsCommands, ...allLinuxCommands, ...expanded, ...documented, ...sourceAdditions];
+
+// Keep stable IDs and cross-category references for saved collections.
+export const allCommands = [...legacy.map(e => {
+  if (e.id === 'win-aware-003') return {...e, command:'(Get-CimInstance -ClassName Win32_ComputerSystem).PartOfDomain', notes:'Modern CIM replacement for Get-WmiObject.', source:'https://learn.microsoft.com/en-us/powershell/module/cimcmdlets/get-ciminstance'};
+  if (/Win32_Product|wmic product/i.test(e.command)) return {...e, notes:'Legacy inventory method: Win32_Product can trigger MSI consistency checks and repairs. Prefer installed-app inventory via supported management interfaces.'};
+  if (/\bwmic\b|Get-WmiObject/i.test(e.command)) return {...e, notes:[e.notes,'Legacy syntax: WMIC is deprecated and may be absent; Get-WmiObject is Windows PowerShell only.'].filter(Boolean).join(' ')};
+  return e;
+}), ...nativeCandidates.filter(n => !legacy.some(e => e.os === n.os && e.command === n.command))];
 
 // Helper function to get commands by OS
 export const getCommandsByOS = (os) => {

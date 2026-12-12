@@ -1,8 +1,15 @@
 # Changelog
 
-## 1.1.0 - Build 01
-- FirstHackBox branding, favicon, metadata and correct repository link.
-- Visible copy controls, accessible search labels, example expansion state, focus outlines and reduced motion support.
-- Content integrity tests and reproducible CI installs; deployment remains on main pushes or manual runs.
-- Existing command data unchanged. Search scope and clipboard reliability refactor deferred.
-- Validation: Node content tests passed; production build and browser checks blocked by missing offline npm packages.
+## 2.0.0
+- Refreshed command reference UI and branding.
+- Expanded library, search, collections, notes and exports.
+- SEO metadata and feature branch CI.
+
+## Content review update
+- Default pagination: nine references.
+- Added 24 documentation-linked CLI references.
+
+### Native reference quality update
+- Added source-linked Windows CIM, network and AWS inventory references.
+- Fixed compact row layout; nine references remain the default.
+- Added legacy compatibility warnings and structural audit report.

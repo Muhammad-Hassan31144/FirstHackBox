@@ -10,26 +10,26 @@ export function searchCommands(commands, query) {
   }
 
   const normalizedQuery = query.toLowerCase().trim();
-  
+
   return commands.filter(cmd => {
     // Search in title
     if (cmd.title.toLowerCase().includes(normalizedQuery)) return true;
-    
+
     // Search in description
     if (cmd.description.toLowerCase().includes(normalizedQuery)) return true;
-    
+
     // Search in command syntax
     if (cmd.command.toLowerCase().includes(normalizedQuery)) return true;
-    
+
     // Search in example
     if (cmd.example && cmd.example.toLowerCase().includes(normalizedQuery)) return true;
-    
+
     // Search in tags
     if (cmd.tags.some(tag => tag.toLowerCase().includes(normalizedQuery))) return true;
-    
+
     // Search in tools
     if (cmd.tools.some(tool => tool.toLowerCase().includes(normalizedQuery))) return true;
-    
+
     return false;
   });
 }
@@ -65,7 +65,7 @@ export function getHighlightParts(text, query) {
 
   const regex = new RegExp(`(${escapeRegex(query)})`, 'gi');
   const parts = text.split(regex);
-  
+
   return parts
     .filter(part => part.length > 0)
     .map(part => ({

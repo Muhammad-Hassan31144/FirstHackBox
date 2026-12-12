@@ -16,9 +16,9 @@ function CommandGrid({ commands, searchQuery }) {
   return (
     <div className="grid grid-cols-1 xl:grid-cols-2 gap-4">
       {commands.map((command) => (
-        <CommandCard 
-          key={command.id} 
-          command={command} 
+        <CommandCard
+          key={command.id}
+          command={command}
           searchQuery={searchQuery}
         />
       ))}

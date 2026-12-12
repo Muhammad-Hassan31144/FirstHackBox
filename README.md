@@ -190,3 +190,16 @@ SOFTWARE.
 <p align="center">
   Made with ❤️ for the security community
 </p>
+
+---
+
+## v2 command library update
+
+The original README above is preserved as historical project documentation. The current release provides platform and methodology navigation, syntax search, bookmarks, collections, personal notes, JSON/Markdown export, and paginated fixed-height cards. Technical details open in a modal. Offline installation is not implemented; local development remains available. Run `npm ci`, `npm test`, and `npm run build` to validate. New source-linked entries identify their documentation in the details panel; legacy entries have not been independently audited.
+
+### Reference expansion
+
+Nine cards per page by default; six remains selectable. Added 24 source-linked CLI references.
+
+### Reference quality update
+Compact view uses dedicated dense rows. See [AUDIT.md](AUDIT.md) for structural review and remaining verification work.

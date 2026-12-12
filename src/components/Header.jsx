@@ -18,17 +18,17 @@ function Header({ searchQuery, onSearchChange }) {
 
           {/* Search Bar */}
           <div className="flex-1 max-w-2xl">
-            <SearchBar 
-              searchQuery={searchQuery} 
-              onSearchChange={onSearchChange} 
+            <SearchBar
+              searchQuery={searchQuery}
+              onSearchChange={onSearchChange}
             />
           </div>
 
           {/* Placeholder for future features */}
           <div className="flex items-center gap-2 flex-shrink-0">
-            <a 
-              href="https://github.com/Muhammad-Hassan31144/FirstHackBox" 
-              target="_blank" 
+            <a
+              href="https://github.com/Muhammad-Hassan31144/FirstHackBox"
+              target="_blank"
               rel="noopener noreferrer"
               className="p-2 text-gray-400 hover:text-gray-100 hover:bg-gray-700 rounded-lg transition-colors"
               title="GitHub" aria-label="FirstHackBox GitHub repository"

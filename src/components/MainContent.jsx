@@ -2,7 +2,7 @@ import { CATEGORIES } from '../data';
 import SubcategoryTabs from './SubcategoryTabs';
 import CommandGrid from './CommandGrid';
 
-function MainContent({ 
+function MainContent({
   selectedCategory,
   selectedSubcategory,
   onSelectSubcategory,
@@ -38,7 +38,7 @@ function MainContent({
             <p className="text-gray-400">{category?.description}</p>
           </div>
         </div>
-        
+
         {searchQuery && (
           <div className="mt-3 flex items-center gap-2 text-sm text-gray-400">
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -59,8 +59,8 @@ function MainContent({
       />
 
       {/* Command Grid */}
-      <CommandGrid 
-        commands={commands} 
+      <CommandGrid
+        commands={commands}
         searchQuery={searchQuery}
       />
     </main>

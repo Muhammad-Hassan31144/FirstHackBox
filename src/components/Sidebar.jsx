@@ -1,12 +1,12 @@
 import { CATEGORIES } from '../data';
 
-function Sidebar({ 
-  selectedOS, 
-  selectedCategory, 
-  onSelectCategory, 
+function Sidebar({
+  selectedOS,
+  selectedCategory,
+  onSelectCategory,
   categoryCounts,
   isMobileOpen,
-  onCloseMobile 
+  onCloseMobile
 }) {
   const categoryList = Object.entries(CATEGORIES);
 
@@ -14,16 +14,16 @@ function Sidebar({
     <>
       {/* Mobile overlay */}
       {isMobileOpen && (
-        <div 
+        <div
           className="fixed inset-0 bg-black/50 z-40 lg:hidden"
           onClick={onCloseMobile}
         />
       )}
-      
+
       {/* Sidebar */}
-      <aside 
+      <aside
         className={`
-          fixed lg:static inset-y-0 left-0 z-50 
+          fixed lg:static inset-y-0 left-0 z-50
           w-64 bg-gray-800 border-r border-gray-700
           transform transition-transform duration-300 ease-in-out
           lg:transform-none lg:transition-none
@@ -35,7 +35,7 @@ function Sidebar({
           {/* Mobile close button */}
           <div className="lg:hidden flex justify-between items-center mb-4">
             <h2 className="text-lg font-semibold text-gray-100">Categories</h2>
-            <button 
+            <button
               onClick={onCloseMobile}
               className="p-2 text-gray-400 hover:text-gray-100"
             >
@@ -50,7 +50,7 @@ function Sidebar({
             {categoryList.map(([key, category]) => {
               const count = categoryCounts[key] || 0;
               const isSelected = selectedCategory === key;
-              
+
               return (
                 <button
                   key={key}
@@ -61,8 +61,8 @@ function Sidebar({
                   className={`
                     w-full flex items-center justify-between px-3 py-2.5 rounded-lg
                     transition-all duration-200 text-left
-                    ${isSelected 
-                      ? 'bg-blue-600 text-white' 
+                    ${isSelected
+                      ? 'bg-blue-600 text-white'
                       : 'text-gray-300 hover:bg-gray-700 hover:text-gray-100'
                     }
                   `}
@@ -78,8 +78,8 @@ function Sidebar({
                   </div>
                   <span className={`
                     text-xs font-medium px-2 py-0.5 rounded-full
-                    ${isSelected 
-                      ? 'bg-blue-500 text-white' 
+                    ${isSelected
+                      ? 'bg-blue-500 text-white'
                       : 'bg-gray-700 text-gray-400'
                     }
                   `}>
